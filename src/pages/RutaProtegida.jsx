@@ -1,0 +1,11 @@
+import React from "react";
+import { Navigate, useLocation } from "react-router-dom";
+
+export default function RutaProtegida({isAuthenticated, children}) {
+  const location = useLocation();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" state={location.state} replace />;
+  }
+  return children;
+}
